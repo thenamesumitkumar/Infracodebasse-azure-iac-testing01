@@ -1,0 +1,269 @@
+{
+  "nodes": [
+    {
+      "id": "rg",
+      "label": "Resource Group",
+      "subtitle": "rg-vm-production",
+      "icon": "/icons/azure/management/resource-group.png",
+      "type": "container",
+      "layout": "grid",
+      "showHeader": true
+    },
+    {
+      "id": "vnet",
+      "label": "Virtual Network",
+      "subtitle": "azurevm-prod-vnet",
+      "icon": "/icons/azure/networking/virtual-network.png",
+      "type": "container",
+      "parentNode": "rg",
+      "layout": "row",
+      "borderStyle": "dashed"
+    },
+    {
+      "id": "main-subnet",
+      "label": "Main Subnet",
+      "subtitle": "azurevm-prod-subnet",
+      "icon": "/icons/azure/networking/subnet.png",
+      "type": "container",
+      "parentNode": "vnet",
+      "layout": "grid"
+    },
+    {
+      "id": "bastion-subnet",
+      "label": "Bastion Subnet",
+      "subtitle": "AzureBastionSubnet",
+      "icon": "/icons/azure/networking/subnet.png",
+      "type": "container",
+      "parentNode": "vnet",
+      "layout": "grid"
+    },
+    {
+      "id": "vm",
+      "label": "Virtual Machine",
+      "subtitle": "azurevm-prod-vm",
+      "icon": "/icons/azure/compute/virtual-machine.png",
+      "parentNode": "main-subnet"
+    },
+    {
+      "id": "nic",
+      "label": "Network Interface",
+      "subtitle": "azurevm-prod-vm-nic",
+      "icon": "/icons/azure/networking/network-interface.png",
+      "parentNode": "main-subnet"
+    },
+    {
+      "id": "bastion",
+      "label": "Azure Bastion",
+      "subtitle": "azurevm-prod-bastion",
+      "icon": "/icons/azure/networking/bastion.png",
+      "parentNode": "bastion-subnet"
+    },
+    {
+      "id": "main-nsg",
+      "label": "Network Security Group",
+      "subtitle": "azurevm-prod-nsg",
+      "icon": "/icons/azure/networking/network-security-group.png",
+      "parentNode": "rg",
+      "decorators": [
+        {
+          "icon": "/icons/azure/security/network-security-group.png",
+          "position": "bottom-right",
+          "tooltip": "Applied to Main Subnet"
+        }
+      ]
+    },
+    {
+      "id": "bastion-nsg",
+      "label": "Bastion NSG",
+      "subtitle": "azurevm-prod-bastion-nsg",
+      "icon": "/icons/azure/networking/network-security-group.png",
+      "parentNode": "rg",
+      "decorators": [
+        {
+          "icon": "/icons/azure/security/network-security-group.png",
+          "position": "bottom-right",
+          "tooltip": "Applied to Bastion Subnet"
+        }
+      ]
+    },
+    {
+      "id": "nat-gateway",
+      "label": "NAT Gateway",
+      "subtitle": "azurevm-prod-nat-gateway",
+      "icon": "/icons/azure/networking/nat-gateway.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "nat-pip",
+      "label": "NAT Public IP",
+      "subtitle": "azurevm-prod-nat-pip",
+      "icon": "/icons/azure/networking/public-ip-address.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "bastion-pip",
+      "label": "Bastion Public IP",
+      "subtitle": "azurevm-prod-bastion-pip",
+      "icon": "/icons/azure/networking/public-ip-address.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "os-disk",
+      "label": "OS Managed Disk",
+      "subtitle": "azurevm-prod-vm-osdisk",
+      "icon": "/icons/azure/storage/managed-disk-premium-ssd.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "data-disk-1",
+      "label": "Data Disk 1",
+      "subtitle": "azurevm-prod-vm-datadisk-1",
+      "icon": "/icons/azure/storage/managed-disk-premium-ssd.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "data-disk-2",
+      "label": "Data Disk 2",
+      "subtitle": "azurevm-prod-vm-datadisk-2",
+      "icon": "/icons/azure/storage/managed-disk-premium-ssd.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "storage-account",
+      "label": "Storage Account",
+      "subtitle": "azurevmproddiag...",
+      "icon": "/icons/azure/storage/storage-account.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "log-analytics",
+      "label": "Log Analytics Workspace",
+      "subtitle": "azurevm-prod-law",
+      "icon": "/icons/azure/management/log-analytics-workspace.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "app-insights",
+      "label": "Application Insights",
+      "subtitle": "azurevm-prod-ai",
+      "icon": "/icons/azure/management/application-insights.png",
+      "parentNode": "rg"
+    },
+    {
+      "id": "internet",
+      "label": "Internet",
+      "subtitle": "External Connectivity",
+      "icon": "/icons/onprem/network/internet.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vm-nic",
+      "source": "vm",
+      "target": "nic",
+      "label": "uses"
+    },
+    {
+      "id": "vm-os-disk",
+      "source": "vm",
+      "target": "os-disk",
+      "label": "boot from"
+    },
+    {
+      "id": "vm-data-disk-1",
+      "source": "vm",
+      "target": "data-disk-1",
+      "label": "attached"
+    },
+    {
+      "id": "vm-data-disk-2",
+      "source": "vm",
+      "target": "data-disk-2",
+      "label": "attached"
+    },
+    {
+      "id": "nat-gateway-nat-pip",
+      "source": "nat-gateway",
+      "target": "nat-pip",
+      "label": "uses"
+    },
+    {
+      "id": "nat-pip-internet",
+      "source": "nat-pip",
+      "target": "internet",
+      "label": "outbound access"
+    },
+    {
+      "id": "bastion-bastion-pip",
+      "source": "bastion",
+      "target": "bastion-pip",
+      "label": "uses"
+    },
+    {
+      "id": "bastion-pip-internet",
+      "source": "bastion-pip",
+      "target": "internet",
+      "label": "HTTPS (443)"
+    },
+    {
+      "id": "main-subnet-nat",
+      "source": "main-subnet",
+      "target": "nat-gateway",
+      "label": "outbound via"
+    },
+    {
+      "id": "bastion-vm",
+      "source": "bastion",
+      "target": "vm",
+      "label": "SSH/RDP"
+    },
+    {
+      "id": "vm-storage",
+      "source": "vm",
+      "target": "storage-account",
+      "label": "boot diagnostics"
+    },
+    {
+      "id": "vm-log-analytics",
+      "source": "vm",
+      "target": "log-analytics",
+      "label": "monitoring data"
+    },
+    {
+      "id": "vm-app-insights",
+      "source": "vm",
+      "target": "app-insights",
+      "label": "telemetry"
+    },
+    {
+      "id": "main-nsg-main-subnet",
+      "source": "main-nsg",
+      "target": "main-subnet",
+      "label": "protects",
+      "color": "blue",
+      "style": "dashed"
+    },
+    {
+      "id": "bastion-nsg-bastion-subnet",
+      "source": "bastion-nsg",
+      "target": "bastion-subnet",
+      "label": "protects",
+      "color": "blue",
+      "style": "dashed"
+    }
+  ],
+  "name": "Azure VM Production Architecture",
+  "legend": {
+    "edges": [
+      {
+        "label": "Data/Communication Flow",
+        "style": "solid"
+      },
+      {
+        "label": "Security Protection",
+        "color": "blue",
+        "style": "dashed"
+      }
+    ]
+  }
+}
